@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>X Thread Draft (Revised) — ant-scan</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    color: var(--foreground, #e7e9ea);
+    line-height: 1.48;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .thread-root {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .review-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--card, #16181c);
+    border: 1px solid var(--border, #2f3336);
+    border-radius: var(--radius, 12px);
+  }
+  .review-bar-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--border, #2f3336);
+    background: var(--secondary, #202327);
+    color: var(--foreground, #e7e9ea);
+  }
+  .pill-ok {
+    background: color-mix(in srgb, var(--success, #22c55e) 14%, transparent);
+    border-color: color-mix(in srgb, var(--success, #22c55e) 40%, transparent);
+    color: var(--success, #22c55e);
+  }
+  .btn-copy-all {
+    appearance: none;
+    border: 1px solid var(--border, #2f3336);
+    background: var(--secondary, #202327);
+    color: var(--foreground, #e7e9ea);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .post-card {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+    background: var(--card, #16181c);
+    border: 1px solid var(--border, #2f3336);
+    border-radius: var(--radius, 12px);
+  }
+  .post-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: var(--secondary, #202327);
+    border: 1.5px solid var(--border, #2f3336);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--foreground, #e7e9ea);
+    flex-shrink: 0;
+  }
+  .thread-line {
+    width: 2px;
+    flex: 1;
+    min-height: 16px;
+    background: var(--border, #2f3336);
+    margin-top: 8px;
+    border-radius: 1px;
+  }
+  .post-card:last-child .thread-line { display: none; }
+
+  .post-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .post-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .author-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .author-name { font-weight: 700; color: var(--foreground, #e7e9ea); }
+  .author-handle, .post-time { color: var(--muted-foreground, #8b949e); font-size: 13px; }
+  .post-badges { display: flex; align-items: center; gap: 6px; }
+  .char-badge {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 11px;
+    color: var(--success, #22c55e);
+    background: color-mix(in srgb, var(--success, #22c55e) 12%, transparent);
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--success, #22c55e) 35%, transparent);
+  }
+  .char-badge.over {
+    color: var(--warning, #f59e0b);
+    background: var(--warning-surface, rgba(245, 158, 11, 0.14));
+    border-color: color-mix(in srgb, var(--warning, #f59e0b) 40%, transparent);
+  }
+  .btn-copy {
+    appearance: none;
+    border: 1px solid var(--border, #2f3336);
+    background: transparent;
+    color: var(--muted-foreground, #8b949e);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .post-body {
+    white-space: pre-line;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--foreground, #e7e9ea);
+  }
+  .post-body .mention { color: var(--info, #3b82f6); font-weight: 500; }
+
+  .img-attach {
+    border-radius: var(--radius, 12px);
+    overflow: hidden;
+    border: 1px solid var(--border, #2f3336);
+    background: #0B0E14;
+  }
+  .img-attach img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .img-caption {
+    padding: 7px 12px;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 11px;
+    color: var(--muted-foreground, #8b949e);
+    border-top: 1px solid var(--border, #2f3336);
+    background: var(--code-background, #111317);
+  }
+
+  .post-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 380px;
+    padding-top: 2px;
+    color: var(--muted-foreground, #8b949e);
+  }
+  .act svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+  }
+</style>
+</head>
+<body>
+<div class="thread-root">
+
+  <div class="review-bar">
+    <div class="review-bar-left">
+      <span class="pill">Revised X Thread · 6 Posts</span>
+      <span class="pill pill-ok">All Posts ≤280 chars</span>
+      <span class="pill">4 × 1600×908 PNGs Attached</span>
+      <span class="pill">Astra + Muse Reviewed</span>
+    </div>
+    <button class="btn-copy-all" onclick="copyAllThread(this)">Copy Full Thread</button>
+  </div>
+
+  <!-- POST 1/6 -->
+  <article class="post-card">
+    <div class="post-rail"><div class="avatar">1/6</div><div class="thread-line"></div></div>
+    <div class="post-main">
+      <div class="post-header">
+        <div class="author-meta">
+          <span class="author-name">You</span>
+          <span class="author-handle">· Draft (Quote/Reply to @robinebers)</span>
+        </div>
+        <div class="post-badges">
+          <span class="char-badge" data-chars></span>
+          <button class="btn-copy" onclick="copyPost(this)">Copy</button>
+        </div>
+      </div>
+      <div class="post-body" data-text>1/6 I checked Claude Desktop's local HTTP cache on my Mac after reading <span class="mention">@robinebers</span>' post.
+
+Eight cached Sift beacons (Dec 17-27) sent the same audio measurement (fad) and WebGL hash (fvch) across six session IDs, four display resolutions, and five Claude Desktop builds.</div>
+      <div class="img-attach">
+        <img src="../charts/chart_1_sift_timeline.png" alt="8 Cached Sift Beacons Across 6 Sessions and 5 Claude Builds" />
+        <div class="img-caption">Attachment: assets/charts/chart_1_sift_timeline.png (1600×908)</div>
+      </div>
+      <div class="post-actions">
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+      </div>
+    </div>
+  </article>
+
+  <!-- POST 2/6 -->
+  <article class="post-card">
+    <div class="post-rail"><div class="avatar">2/6</div><div class="thread-line"></div></div>
+    <div class="post-main">
+      <div class="post-header">
+        <div class="author-meta">
+          <span class="author-name">You</span>
+          <span class="author-handle">· Draft</span>
+        </div>
+        <div class="post-badges">
+          <span class="char-badge" data-chars></span>
+          <button class="btn-copy" onclick="copyPost(this)">Copy</button>
+        </div>
+      </div>
+      <div class="post-body" data-text>2/6 Each cached beacon returned HTTP 200 (43-byte 1x1 GIF) with 78 query fields. Across all eight records, 66 fields stayed identical and 12 varied.
+
+Checking cached s-122.js: fad is a synthesized Web Audio measurement (not mic recording), and fvch hashes WebGL strings.</div>
+      <div class="img-attach">
+        <img src="../charts/chart_2_const_vs_varying.png" alt="78 Query Fields per Sift Beacon: 66 Unchanged, 12 Varying" />
+        <div class="img-caption">Attachment: assets/charts/chart_2_const_vs_varying.png (1600×908)</div>
+      </div>
+      <div class="post-actions">
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+      </div>
+    </div>
+  </article>
+
+  <!-- POST 3/6 -->
+  <article class="post-card">
+    <div class="post-rail"><div class="avatar">3/6</div><div class="thread-line"></div></div>
+    <div class="post-main">
+      <div class="post-header">
+        <div class="author-meta">
+          <span class="author-name">You</span>
+          <span class="author-handle">· Draft</span>
+        </div>
+        <div class="post-badges">
+          <span class="char-badge" data-chars></span>
+          <button class="btn-copy" onclick="copyPost(this)">Copy</button>
+        </div>
+      </div>
+      <div class="post-body" data-text>3/6 The other two modules people are checking remain unresolved from read-only cache inspection:
+
+- Glistening Summit (ce8f0d266-BzrzpPbR.js, 5.3 KB) ships inside ion-dist.asar, so Desktop can load it locally without an HTTP fetch.
+- Its reports use POST (uncached).</div>
+      <div class="img-attach">
+        <img src="../charts/chart_3_evidence_matrix.png" alt="Three Mechanisms in Claude Desktop: Verified vs Unresolved" />
+        <div class="img-caption">Attachment: assets/charts/chart_3_evidence_matrix.png (1600×908)</div>
+      </div>
+      <div class="post-actions">
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+      </div>
+    </div>
+  </article>
+
+  <!-- POST 4/6 -->
+  <article class="post-card">
+    <div class="post-rail"><div class="avatar">4/6</div><div class="thread-line"></div></div>
+    <div class="post-main">
+      <div class="post-header">
+        <div class="author-meta">
+          <span class="author-name">You</span>
+          <span class="author-handle">· Draft</span>
+        </div>
+        <div class="post-badges">
+          <span class="char-badge" data-chars></span>
+          <button class="btn-copy" onclick="copyPost(this)">Copy</button>
+        </div>
+      </div>
+      <div class="post-body" data-text>4/6 Same caveat for Umber Finch. On my installed build (20.3155.1), ls misses it because resources/umber-finch.bin (255 KB) is packed inside app.asar.
+
+I found zero umber-finch*.json files and zero log hits (Dec 5-27), but its log line only fires on errors.</div>
+      <div class="post-actions">
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+      </div>
+    </div>
+  </article>
+
+  <!-- POST 5/6 -->
+  <article class="post-card">
+    <div class="post-rail"><div class="avatar">5/6</div><div class="thread-line"></div></div>
+    <div class="post-main">
+      <div class="post-header">
+        <div class="author-meta">
+          <span class="author-name">You</span>
+          <span class="author-handle">· Draft</span>
+        </div>
+        <div class="post-badges">
+          <span class="char-badge" data-chars></span>
+          <button class="btn-copy" onclick="copyPost(this)">Copy</button>
+        </div>
+      </div>
+      <div class="post-body" data-text>5/6 I put the read-only macOS scanner in a public repo so anyone can check their own cache and diff across rescans without leaking IDs, UUIDs, or hashes:
+
+https://github.com/curtis-arch/ant-scan
+
+Quit Claude Desktop first. Never post raw Sift URLs or cache files.</div>
+      <div class="img-attach">
+        <img src="../charts/chart_4_ant_scan_cli.png" alt="ant-scan CLI read-only redacted output" />
+        <div class="img-caption">Attachment: assets/charts/chart_4_ant_scan_cli.png (1600×908)</div>
+      </div>
+      <div class="post-actions">
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+      </div>
+    </div>
+  </article>
+
+  <!-- POST 6/6 -->
+  <article class="post-card">
+    <div class="post-rail"><div class="avatar">6/6</div><div class="thread-line"></div></div>
+    <div class="post-main">
+      <div class="post-header">
+        <div class="author-meta">
+          <span class="author-name">You</span>
+          <span class="author-handle">· Draft</span>
+        </div>
+        <div class="post-badges">
+          <span class="char-badge" data-chars></span>
+          <button class="btn-copy" onclick="copyPost(this)">Copy</button>
+        </div>
+      </div>
+      <div class="post-body" data-text>6/6 Anthropic lists Sift as a fraud-prevention subprocessor (trust.anthropic.com/subprocessors).
+
+What's still unclear for desktop users: how long these measurements are kept, how they link to accounts, and which desktop settings (like disableEssentialTelemetry) control them.</div>
+      <div class="post-actions">
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <span class="act"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<script>
+  document.querySelectorAll('.post-card').forEach(card => {
+    const body = card.querySelector('[data-text]');
+    const badge = card.querySelector('[data-chars]');
+    if (!body || !badge) return;
+    const len = body.innerText.trim().length;
+    badge.textContent = `${len}/280 chars`;
+    if (len > 280) badge.classList.add('over');
+  });
+
+  function copyText(text, btn, origLabel) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = origLabel; }, 1400);
+      }).catch(() => {});
+    }
+  }
+
+  function copyPost(btn) {
+    const body = btn.closest('.post-card').querySelector('[data-text]');
+    copyText(body.innerText.trim(), btn, 'Copy');
+  }
+
+  function copyAllThread(btn) {
+    const posts = [...document.querySelectorAll('.post-card [data-text]')]
+      .map(el => el.innerText.trim())
+      .join('\n\n---\n\n');
+    copyText(posts, btn, 'Copy Full Thread');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,713 @@
+{
+  "coverage": {
+    "caches": [
+      {
+        "decode_statuses": {
+          "decoded": 4459,
+          "identity": 1,
+          "unsupported_codec": 993
+        },
+        "earliest_mtime_utc": "2026-12-17T22:04:25Z",
+        "encodings": {
+          "br": 996,
+          "dcz": 1079,
+          "gzip": 3,
+          "identity": 53,
+          "zstd": 3433
+        },
+        "entries_found": 5564,
+        "entries_parsed": 5564,
+        "external_stream2_entries": 0,
+        "kind": "http_cache",
+        "latest_mtime_utc": "2026-12-27T16:34:44Z",
+        "parse_errors": {},
+        "path": "~/Library/Application Support/Claude/Cache.noindex/Cache_Data"
+      },
+      {
+        "decode_statuses": {},
+        "earliest_mtime_utc": "2026-12-16T16:46:05Z",
+        "encodings": {},
+        "entries_found": 135,
+        "entries_parsed": 135,
+        "external_stream2_entries": 0,
+        "kind": "shared_dictionary",
+        "latest_mtime_utc": "2026-12-27T16:33:46Z",
+        "parse_errors": {},
+        "path": "~/Library/Application Support/Claude/Shared Dictionary/cache"
+      },
+      {
+        "decode_statuses": {},
+        "earliest_mtime_utc": null,
+        "encodings": {},
+        "entries_found": 0,
+        "entries_parsed": 0,
+        "external_stream2_entries": 0,
+        "kind": "partition_cache",
+        "latest_mtime_utc": null,
+        "parse_errors": {},
+        "path": "~/Library/Application Support/Claude/Partitions/cowork-file-preview/Cache.noindex/Cache_Data"
+      },
+      {
+        "decode_statuses": {},
+        "earliest_mtime_utc": null,
+        "encodings": {},
+        "entries_found": 0,
+        "entries_parsed": 0,
+        "external_stream2_entries": 0,
+        "kind": "partition_cache",
+        "latest_mtime_utc": null,
+        "parse_errors": {},
+        "path": "~/Library/Application Support/Claude/Partitions/launch-preview-static/Cache.noindex/Cache_Data"
+      }
+    ],
+    "leveldb_storage": {
+      "local_storage": {
+        "block_decode_errors": 0,
+        "files_scanned": 7,
+        "present": true,
+        "sstable_blocks_read": 42,
+        "term_hits": {}
+      },
+      "session_storage": {
+        "block_decode_errors": 0,
+        "files_scanned": 10,
+        "present": true,
+        "sstable_blocks_read": 84,
+        "term_hits": {}
+      }
+    },
+    "logs": {
+      "earliest_timestamp": "2026-12-05 07:54:31",
+      "files_scanned": 34,
+      "indicator_line_counts": {
+        "device_check_token": 0,
+        "glistening_summit": 0,
+        "s_cdn_anthropic": 0,
+        "umber_finch": 0
+      },
+      "latest_timestamp": "2026-12-27 10:35:00",
+      "logs_dir_present": true,
+      "observed_app_versions": [
+        "18.35363.2",
+        "18.57950.2",
+        "19.28495.1",
+        "19.39161.1",
+        "19.39161.4",
+        "19.39161.7",
+        "19.56994.1",
+        "19.9903.0",
+        "19.9903.1",
+        "20.3155.1"
+      ],
+      "shipit_dir_present": true
+    }
+  },
+  "environment": {
+    "app_bundle_path": "/Applications/Claude.app",
+    "app_support_path": "~/Library/Application Support/Claude",
+    "duplicate_cache_aliases_skipped": [
+      "~/Library/Application Support/Claude/Cache/Cache_Data",
+      "~/Library/Application Support/Claude/Partitions/cowork-file-preview/Cache/Cache_Data",
+      "~/Library/Application Support/Claude/Partitions/launch-preview-static/Cache/Cache_Data"
+    ],
+    "installed_version": "20.3155.1",
+    "missing_paths": []
+  },
+  "findings": {
+    "auxiliary_inventory": {
+      "app_bundle_extras": {
+        "smol-bin.arm64.img": {
+          "present": true,
+          "size_bytes": 32505856
+        },
+        "unpacked_native_binaries": [
+          "node_modules/@ant/claude-native/claude-native-binding.node",
+          "node_modules/@ant/claude-swift/build/Release/computer_use.node",
+          "node_modules/@ant/claude-swift/build/Release/swift_addon.node",
+          "node_modules/@ant/claude-swift/build/Release/usernet.node",
+          "node_modules/node-pty/build/Release/pty.node",
+          "resources/office365-mcp/libmsalruntime_arm64.dylib",
+          "resources/office365-mcp/msal-node-runtime.node"
+        ]
+      },
+      "app_support_dirs_file_counts": {
+        "Code Cache": 7,
+        "Crashpad": 2,
+        "IndexedDB": 12,
+        "Service Worker": 0,
+        "sentry": 3
+      },
+      "app_support_files": {
+        "Network/Cookies": {
+          "present": false,
+          "size_bytes": 0
+        },
+        "ant-device-registry.json": {
+          "present": true,
+          "size_bytes": 295
+        },
+        "ant-did": {
+          "present": true,
+          "size_bytes": 48
+        }
+      }
+    },
+    "glistening_summit": {
+      "bundled_in_ion_dist": {
+        "asar_parse_error": null,
+        "bundled_collector_entries": [
+          {
+            "asar_path": "assets/v1/ce8f0d266-BzrzpPbR.js",
+            "markers": {
+              "SendBrowserReport": 1,
+              "browser_report": 4,
+              "cai_glistening_summit_storage_keys": true,
+              "device_check_token": 1
+            },
+            "sha256_verified": true,
+            "size_bytes": 5332,
+            "unpacked": false
+          }
+        ],
+        "ion_dist_present": true
+      },
+      "discovered_lazy_chunk_targets": [],
+      "execution_status": "unresolved",
+      "http_cache_flag_only_bundles": 10,
+      "http_cache_loader_bundles": 0,
+      "lazy_chunks_found_in_http_cache": [],
+      "leveldb_storage_key_hits": {
+        "local_storage": 0,
+        "session_storage": 0
+      },
+      "verdict": "shipped"
+    },
+    "sift": {
+      "beacons": [
+        {
+          "blank_param_keys": [],
+          "body_bytes": 43,
+          "claude_build": "19.39161.1",
+          "cpu_cores_fhc": "16",
+          "distinct_param_count": 78,
+          "duplicate_param_keys": [],
+          "http_protocol": "1.1",
+          "memory_gb_fdm": "32",
+          "param_count": 78,
+          "redacted_fields": {
+            "cf": {
+              "label": "cf#1",
+              "length": 32
+            },
+            "fad": {
+              "label": "fad#1",
+              "length": 17
+            },
+            "fvch": {
+              "label": "fvch#1",
+              "length": 32
+            },
+            "ui": {
+              "label": "ui#1",
+              "length": 36
+            },
+            "uu": {
+              "label": "uu#1",
+              "length": 36
+            }
+          },
+          "screen": "2560x1440",
+          "session_label": "S1",
+          "sift_version_v": "122",
+          "status_code": 200,
+          "timestamp_utc": "2026-12-17T22:04:26Z",
+          "tz_offset_to": "360",
+          "valid_gif_1x1": true
+        },
+        {
+          "blank_param_keys": [],
+          "body_bytes": 43,
+          "claude_build": "19.39161.4",
+          "cpu_cores_fhc": "16",
+          "distinct_param_count": 78,
+          "duplicate_param_keys": [],
+          "http_protocol": "1.1",
+          "memory_gb_fdm": "32",
+          "param_count": 78,
+          "redacted_fields": {
+            "cf": {
+              "label": "cf#1",
+              "length": 32
+            },
+            "fad": {
+              "label": "fad#1",
+              "length": 17
+            },
+            "fvch": {
+              "label": "fvch#1",
+              "length": 32
+            },
+            "ui": {
+              "label": "ui#1",
+              "length": 36
+            },
+            "uu": {
+              "label": "uu#1",
+              "length": 36
+            }
+          },
+          "screen": "2560x1440",
+          "session_label": "S2",
+          "sift_version_v": "122",
+          "status_code": 200,
+          "timestamp_utc": "2026-12-18T20:15:12Z",
+          "tz_offset_to": "360",
+          "valid_gif_1x1": true
+        },
+        {
+          "blank_param_keys": [],
+          "body_bytes": 43,
+          "claude_build": "19.39161.4",
+          "cpu_cores_fhc": "16",
+          "distinct_param_count": 78,
+          "duplicate_param_keys": [],
+          "http_protocol": "1.1",
+          "memory_gb_fdm": "32",
+          "param_count": 78,
+          "redacted_fields": {
+            "cf": {
+              "label": "cf#1",
+              "length": 32
+            },
+            "fad": {
+              "label": "fad#1",
+              "length": 17
+            },
+            "fvch": {
+              "label": "fvch#1",
+              "length": 32
+            },
+            "ui": {
+              "label": "ui#1",
+              "length": 36
+            },
+            "uu": {
+              "label": "uu#1",
+              "length": 36
+            }
+          },
+          "screen": "2056x1329",
+          "session_label": "S2",
+          "sift_version_v": "122",
+          "status_code": 200,
+          "timestamp_utc": "2026-12-19T03:54:06Z",
+          "tz_offset_to": "360",
+          "valid_gif_1x1": true
+        },
+        {
+          "blank_param_keys": [],
+          "body_bytes": 43,
+          "claude_build": "19.39161.7",
+          "cpu_cores_fhc": "16",
+          "distinct_param_count": 78,
+          "duplicate_param_keys": [],
+          "http_protocol": "1.1",
+          "memory_gb_fdm": "32",
+          "param_count": 78,
+          "redacted_fields": {
+            "cf": {
+              "label": "cf#1",
+              "length": 32
+            },
+            "fad": {
+              "label": "fad#1",
+              "length": 17
+            },
+            "fvch": {
+              "label": "fvch#1",
+              "length": 32
+            },
+            "ui": {
+              "label": "ui#1",
+              "length": 36
+            },
+            "uu": {
+              "label": "uu#1",
+              "length": 36
+            }
+          },
+          "screen": "3840x2160",
+          "session_label": "S3",
+          "sift_version_v": "122",
+          "status_code": 200,
+          "timestamp_utc": "2026-12-21T21:17:19Z",
+          "tz_offset_to": "360",
+          "valid_gif_1x1": true
+        },
+        {
+          "blank_param_keys": [],
+          "body_bytes": 43,
+          "claude_build": "19.56994.1",
+          "cpu_cores_fhc": "16",
+          "distinct_param_count": 78,
+          "duplicate_param_keys": [],
+          "http_protocol": "1.1",
+          "memory_gb_fdm": "32",
+          "param_count": 78,
+          "redacted_fields": {
+            "cf": {
+              "label": "cf#1",
+              "length": 32
+            },
+            "fad": {
+              "label": "fad#1",
+              "length": 17
+            },
+            "fvch": {
+              "label": "fvch#1",
+              "length": 32
+            },
+            "ui": {
+              "label": "ui#1",
+              "length": 36
+            },
+            "uu": {
+              "label": "uu#1",
+              "length": 36
+            }
+          },
+          "screen": "2056x1329",
+          "session_label": "S4",
+          "sift_version_v": "122",
+          "status_code": 200,
+          "timestamp_utc": "2026-12-22T23:28:09Z",
+          "tz_offset_to": "360",
+          "valid_gif_1x1": true
+        },
+        {
+          "blank_param_keys": [],
+          "body_bytes": 43,
+          "claude_build": "20.3155.1",
+          "cpu_cores_fhc": "16",
+          "distinct_param_count": 78,
+          "duplicate_param_keys": [],
+          "http_protocol": "1.1",
+          "memory_gb_fdm": "32",
+          "param_count": 78,
+          "redacted_fields": {
+            "cf": {
+              "label": "cf#1",
+              "length": 32
+            },
+            "fad": {
+              "label": "fad#1",
+              "length": 17
+            },
+            "fvch": {
+              "label": "fvch#1",
+              "length": 32
+            },
+            "ui": {
+              "label": "ui#1",
+              "length": 36
+            },
+            "uu": {
+              "label": "uu#1",
+              "length": 36
+            }
+          },
+          "screen": "2056x1329",
+          "session_label": "S5",
+          "sift_version_v": "122",
+          "status_code": 200,
+          "timestamp_utc": "2026-12-24T22:54:58Z",
+          "tz_offset_to": "360",
+          "valid_gif_1x1": true
+        },
+        {
+          "blank_param_keys": [],
+          "body_bytes": 43,
+          "claude_build": "20.3155.1",
+          "cpu_cores_fhc": "16",
+          "distinct_param_count": 78,
+          "duplicate_param_keys": [],
+          "http_protocol": "1.1",
+          "memory_gb_fdm": "32",
+          "param_count": 78,
+          "redacted_fields": {
+            "cf": {
+              "label": "cf#1",
+              "length": 32
+            },
+            "fad": {
+              "label": "fad#1",
+              "length": 17
+            },
+            "fvch": {
+              "label": "fvch#1",
+              "length": 32
+            },
+            "ui": {
+              "label": "ui#1",
+              "length": 36
+            },
+            "uu": {
+              "label": "uu#1",
+              "length": 36
+            }
+          },
+          "screen": "1728x1117",
+          "session_label": "S6",
+          "sift_version_v": "122",
+          "status_code": 200,
+          "timestamp_utc": "2026-12-27T12:59:38Z",
+          "tz_offset_to": "360",
+          "valid_gif_1x1": true
+        },
+        {
+          "blank_param_keys": [],
+          "body_bytes": 43,
+          "claude_build": "20.3155.1",
+          "cpu_cores_fhc": "16",
+          "distinct_param_count": 78,
+          "duplicate_param_keys": [],
+          "http_protocol": "1.1",
+          "memory_gb_fdm": "32",
+          "param_count": 78,
+          "redacted_fields": {
+            "cf": {
+              "label": "cf#1",
+              "length": 32
+            },
+            "fad": {
+              "label": "fad#1",
+              "length": 17
+            },
+            "fvch": {
+              "label": "fvch#1",
+              "length": 32
+            },
+            "ui": {
+              "label": "ui#1",
+              "length": 36
+            },
+            "uu": {
+              "label": "uu#1",
+              "length": 36
+            }
+          },
+          "screen": "1728x1117",
+          "session_label": "S6",
+          "sift_version_v": "122",
+          "status_code": 200,
+          "timestamp_utc": "2026-12-27T16:33:46Z",
+          "tz_offset_to": "360",
+          "valid_gif_1x1": true
+        }
+      ],
+      "by_session": {
+        "S1": {
+          "beacon_count": 1,
+          "builds": [
+            "19.39161.1"
+          ],
+          "unique_fad": 1,
+          "unique_fvch": 1
+        },
+        "S2": {
+          "beacon_count": 2,
+          "builds": [
+            "19.39161.4"
+          ],
+          "unique_fad": 1,
+          "unique_fvch": 1
+        },
+        "S3": {
+          "beacon_count": 1,
+          "builds": [
+            "19.39161.7"
+          ],
+          "unique_fad": 1,
+          "unique_fvch": 1
+        },
+        "S4": {
+          "beacon_count": 1,
+          "builds": [
+            "19.56994.1"
+          ],
+          "unique_fad": 1,
+          "unique_fvch": 1
+        },
+        "S5": {
+          "beacon_count": 1,
+          "builds": [
+            "20.3155.1"
+          ],
+          "unique_fad": 1,
+          "unique_fvch": 1
+        },
+        "S6": {
+          "beacon_count": 2,
+          "builds": [
+            "20.3155.1"
+          ],
+          "unique_fad": 1,
+          "unique_fvch": 1
+        }
+      },
+      "cached_scripts": [
+        {
+          "decode_status": "decoded",
+          "decoded_bytes": 58420,
+          "encoding": "gzip",
+          "has_canvas": true,
+          "has_offline_audio_ctx": true,
+          "has_sift_marker": true,
+          "has_webgl": true,
+          "mtime_utc": "2026-12-27T16:33:46Z",
+          "path": "/js/s-122.js",
+          "status_code": 200
+        }
+      ],
+      "confirmed_beacon_count": 8,
+      "observed_builds": {
+        "19.39161.1": 1,
+        "19.39161.4": 2,
+        "19.39161.7": 1,
+        "19.56994.1": 1,
+        "20.3155.1": 3
+      },
+      "persistence_summary": {
+        "all_beacons_same_cf": true,
+        "all_beacons_same_fad": true,
+        "all_beacons_same_fvch": true,
+        "constant_field_count": 66,
+        "constant_fields": [
+          "ab",
+          "bk",
+          "bn",
+          "ce",
+          "cf",
+          "cs",
+          "d",
+          "db",
+          "fa",
+          "fad",
+          "fc",
+          "fce",
+          "fcg",
+          "fdm",
+          "ffc",
+          "fhc",
+          "fin",
+          "fl",
+          "fls",
+          "fm",
+          "fmf",
+          "fp",
+          "fpdf",
+          "fph",
+          "frm",
+          "fss",
+          "ft",
+          "fte",
+          "ftp",
+          "fts",
+          "fvch",
+          "fvf",
+          "h",
+          "hc",
+          "in",
+          "inc",
+          "je",
+          "l",
+          "ls",
+          "mh",
+          "nm",
+          "np",
+          "npe",
+          "oh",
+          "ol",
+          "ow",
+          "p",
+          "ph",
+          "pr",
+          "ps",
+          "sri",
+          "ss",
+          "t",
+          "tb",
+          "tl",
+          "to",
+          "tp",
+          "tr",
+          "ts",
+          "u",
+          "ui",
+          "uu",
+          "v",
+          "vd",
+          "wd",
+          "z"
+        ],
+        "varying_field_count": 12,
+        "varying_fields": {
+          "S": 6,
+          "cd": 2,
+          "fcd": 2,
+          "fhdr": 2,
+          "fsh": 4,
+          "fsw": 4,
+          "pf": 7,
+          "pfe": 7,
+          "r": 8,
+          "sh": 4,
+          "sw": 4,
+          "ua": 5
+        }
+      },
+      "unique_counts": {
+        "audio_measurement_fad": 1,
+        "canvas_cf": 1,
+        "cookie_uuid_uu": 1,
+        "screen_resolutions": 4,
+        "sessions_S": 6,
+        "user_id_ui": 1,
+        "webgl_hash_fvch": 1
+      },
+      "verdict": "sent-confirmed"
+    },
+    "umber_finch": {
+      "asar_binary_size_bytes": 255597,
+      "asar_entry_unpacked": false,
+      "asar_packed_binary_present": true,
+      "asar_parse_error": null,
+      "device_check_token_log_hits": 0,
+      "execution_status": "unresolved",
+      "loose_binary_present": false,
+      "retained_log_line_hits": 0,
+      "top_level_state_file_count": 0,
+      "verdict": "shipped"
+    }
+  },
+  "limitations": [
+    "HTTP cache reflects only retained GET entries within the observed window; evicted records and uncached POST requests are not visible.",
+    "Glistening Summit ships inside ion-dist.asar and can load locally without an HTTP fetch; execution cannot be ruled out from HTTP cache or compacted LevelDB alone.",
+    "Umber Finch logs '[umber-finch]' on error paths ('not sent') and posts to device_check_token; zero log hits do not prove non-execution.",
+    "993 text/JS cache bodies used codecs unavailable to this Python environment (e.g. dcz, zstd, or br without brotli) and were not searched."
+  ],
+  "scanner": {
+    "codecs": {
+      "brotli": false,
+      "dcz": false,
+      "deflate": true,
+      "gzip": true,
+      "zstd": true
+    },
+    "completeness": "partial",
+    "generated_at_utc": "2026-12-30T12:44:59Z",
+    "name": "ant-scan",
+    "schema_version": "1.0",
+    "version": "0.1.0"
+  }
+}

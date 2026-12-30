@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 900px; overflow: hidden; background: #0B0E14; color: #F3F5F8; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  .canvas { width: 1600px; height: 900px; padding: 48px 56px 40px; display: flex; flex-direction: column; justify-content: space-between; background: #0B0E14; }
+  .hdr h1 { font-size: 42px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  .hdr p { margin-top: 10px; font-size: 24px; color: #A8B3C4; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .rows { display: flex; flex-direction: column; gap: 20px; margin-top: 24px; flex: 1; justify-content: center; }
+  .item { background: #131820; border: 1.5px solid #263040; border-radius: 16px; padding: 26px 30px; display: grid; grid-template-columns: 340px 1fr; gap: 28px; align-items: center; }
+  .item.strong { border-color: #E15B48; background: rgba(225, 91, 72, 0.06); }
+  .left { display: flex; flex-direction: column; gap: 10px; }
+  .name { font-size: 30px; font-weight: 800; color: #F3F5F8; }
+  .badge { display: inline-block; align-self: flex-start; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 19px; font-weight: 800; padding: 6px 14px; border-radius: 8px; }
+  .b-sent { background: rgba(225, 91, 72, 0.2); color: #FF9485; border: 1.5px solid #E15B48; }
+  .b-unres { background: #1E2736; color: #CBD5E1; border: 1.5px solid #475569; }
+  .right { display: flex; flex-direction: column; gap: 8px; }
+  .fact { font-size: 24px; color: #F3F5F8; line-height: 1.35; }
+  .fact code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #FF9485; font-size: 22px; }
+  .item:not(.strong) .fact code { color: #CBD5E1; }
+  .caveat { font-size: 21px; color: #9AA6B8; line-height: 1.35; }
+  .ftr { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1.5px solid #1F2733; font-size: 20px; color: #8E9BAE; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="hdr">
+    <h1>Three Mechanisms in Claude Desktop: Verified vs. Unresolved</h1>
+    <p>Installed: v20.3155.1 · Cache: Dec 17–27 (5,564 entries) · Logs: Dec 5–27 · LevelDB: 126 blocks</p>
+  </div>
+
+  <div class="rows">
+    <div class="item strong">
+      <div class="left">
+        <div class="name">Sift</div>
+        <span class="badge b-sent">SENT-CONFIRMED</span>
+      </div>
+      <div class="right">
+        <div class="fact"><code>8 × HTTP 200</code> 1×1 GIF beacons to <code>s-cdn.anthropic.com</code> across 5 builds &amp; 6 sessions.</div>
+        <div class="caveat">Cached <code>s-122.js</code> (58 KB). Listed by Anthropic as a fraud-prevention subprocessor.</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="left">
+        <div class="name">Glistening Summit</div>
+        <span class="badge b-unres">SHIPPED · UNRESOLVED</span>
+      </div>
+      <div class="right">
+        <div class="fact">Collector <code>ce8f0d266-BzrzpPbR.js</code> (5.3 KB) ships directly inside <code>ion-dist.asar</code>.</div>
+        <div class="caveat">0/9 HTTP lazy chunks &amp; 0/126 Snappy LevelDB block hits. Local ASAR loads and POSTs aren't cached.</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="left">
+        <div class="name">Umber Finch</div>
+        <span class="badge b-unres">SHIPPED · UNRESOLVED</span>
+      </div>
+      <div class="right">
+        <div class="fact"><code>resources/umber-finch.bin</code> (255 KB) is packed inside <code>app.asar</code> on 20.3155.1 (not loose on disk).</div>
+        <div class="caveat">0 state files &amp; 0 retained log hits. <code>[umber-finch]</code> logs on error paths only, and POSTs aren't cached.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ftr">
+    <span>Verdict scale reflects local read-only observability, not absence of uncached execution</span>
+    <span>github.com/curtis-arch/ant-scan</span>
+  </div>
+</div>
+</body>
+</html>

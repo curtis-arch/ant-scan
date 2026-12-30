@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 900px; overflow: hidden; background: #0B0E14; color: #F3F5F8; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  .canvas { width: 1600px; height: 900px; padding: 48px 56px 40px; display: flex; flex-direction: column; justify-content: space-between; background: #0B0E14; }
+  .hdr h1 { font-size: 42px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: #F3F5F8; }
+  .hdr p { margin-top: 10px; font-size: 24px; color: #A8B3C4; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; margin-top: 28px; }
+  .col { background: #131820; border: 1.5px solid #263040; border-radius: 14px; padding: 18px 12px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .date { font-size: 22px; font-weight: 700; color: #F3F5F8; }
+  .time { font-size: 18px; color: #9AA6B8; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: -8px; }
+  .sess { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 24px; font-weight: 800; padding: 6px 16px; border-radius: 999px; background: #1E2736; color: #F3F5F8; border: 1.5px solid #3B4960; }
+  .sess.s-new { border-color: #E15B48; color: #FF9485; background: rgba(225, 91, 72, 0.14); }
+  .build { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; color: #C5D0DF; text-align: center; }
+  .res { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; color: #9AA6B8; background: #0E1218; padding: 5px 8px; border-radius: 8px; border: 1px solid #222B38; }
+  .bands { display: flex; flex-direction: column; gap: 14px; margin-top: 22px; }
+  .band { display: flex; align-items: center; justify-content: space-between; padding: 20px 28px; border-radius: 14px; background: rgba(225, 91, 72, 0.12); border: 2px solid #E15B48; }
+  .band.alt { background: rgba(225, 91, 72, 0.08); border-color: #B84A3A; }
+  .band-left { font-size: 25px; font-weight: 700; color: #F3F5F8; }
+  .band-left code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #FF9485; }
+  .band-right { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 24px; font-weight: 800; color: #FF9485; }
+  .ftr { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1.5px solid #1F2733; font-size: 20px; color: #8E9BAE; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="hdr">
+    <h1>8 Cached Sift Beacons Across 6 Sessions &amp; 5 Claude Builds</h1>
+    <p>Retained HTTP cache (Dec 17–27, 2026) · All 8 returned HTTP 200 (43B 1×1 GIF) with 78 query fields</p>
+  </div>
+
+  <div class="grid">
+    <div class="col">
+      <div class="date">Dec 17</div>
+      <div class="time">22:04 UTC</div>
+      <div class="sess s-new">S1</div>
+      <div class="build">19.39161.1</div>
+      <div class="res">2560×1440</div>
+    </div>
+    <div class="col">
+      <div class="date">Dec 18</div>
+      <div class="time">20:15 UTC</div>
+      <div class="sess s-new">S2</div>
+      <div class="build">19.39161.4</div>
+      <div class="res">2560×1440</div>
+    </div>
+    <div class="col">
+      <div class="date">Dec 19</div>
+      <div class="time">03:54 UTC</div>
+      <div class="sess">S2</div>
+      <div class="build">19.39161.4</div>
+      <div class="res">2056×1329</div>
+    </div>
+    <div class="col">
+      <div class="date">Dec 21</div>
+      <div class="time">21:17 UTC</div>
+      <div class="sess s-new">S3</div>
+      <div class="build">19.39161.7</div>
+      <div class="res">3840×2160</div>
+    </div>
+    <div class="col">
+      <div class="date">Dec 22</div>
+      <div class="time">23:28 UTC</div>
+      <div class="sess s-new">S4</div>
+      <div class="build">19.56994.1</div>
+      <div class="res">2056×1329</div>
+    </div>
+    <div class="col">
+      <div class="date">Dec 24</div>
+      <div class="time">22:54 UTC</div>
+      <div class="sess s-new">S5</div>
+      <div class="build">20.3155.1</div>
+      <div class="res">2056×1329</div>
+    </div>
+    <div class="col">
+      <div class="date">Dec 27</div>
+      <div class="time">12:59 UTC</div>
+      <div class="sess s-new">S6</div>
+      <div class="build">20.3155.1</div>
+      <div class="res">1728×1117</div>
+    </div>
+    <div class="col">
+      <div class="date">Dec 27</div>
+      <div class="time">16:33 UTC</div>
+      <div class="sess">S6</div>
+      <div class="build">20.3155.1</div>
+      <div class="res">1728×1117</div>
+    </div>
+  </div>
+
+  <div class="bands">
+    <div class="band">
+      <div class="band-left">Audio measurement (<code>fad</code>) — Web Audio offline oscillator / compressor</div>
+      <div class="band-right">1 IDENTICAL VALUE (8 / 8)</div>
+    </div>
+    <div class="band alt">
+      <div class="band-left">WebGL vendor/renderer hash (<code>fvch</code>) + Canvas (<code>cf</code>) + Account (<code>ui</code>/<code>uu</code>)</div>
+      <div class="band-right">1 IDENTICAL SET (8 / 8)</div>
+    </div>
+  </div>
+
+  <div class="ftr">
+    <span>Source: Local macOS Claude Desktop HTTP cache (4 distinct resolutions, 5 builds)</span>
+    <span>github.com/curtis-arch/ant-scan</span>
+  </div>
+</div>
+</body>
+</html>

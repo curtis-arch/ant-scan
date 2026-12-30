@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 900px; overflow: hidden; background: #0B0E14; color: #F3F5F8; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  .canvas { width: 1600px; height: 900px; padding: 48px 56px 40px; display: flex; flex-direction: column; justify-content: space-between; background: #0B0E14; }
+  .hdr h1 { font-size: 42px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  .hdr p { margin-top: 10px; font-size: 24px; color: #A8B3C4; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .term { margin-top: 22px; background: #131820; border: 1.5px solid #263040; border-radius: 16px; overflow: hidden; flex: 1; display: flex; flex-direction: column; }
+  .term-bar { padding: 14px 22px; background: #19202B; border-bottom: 1.5px solid #263040; display: flex; align-items: center; justify-content: space-between; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; color: #9AA6B8; }
+  .dots { display: flex; gap: 10px; }
+  .d { width: 14px; height: 14px; border-radius: 999px; background: #334155; }
+  pre { padding: 26px 30px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 23px; line-height: 1.48; color: #E2E8F0; white-space: pre; flex: 1; }
+  .prompt { color: #FF9485; font-weight: 700; }
+  .dim { color: #8E9BAE; }
+  .hi { color: #FF9485; font-weight: 700; }
+  .sec { color: #F8FAFC; font-weight: 700; }
+  .ftr { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1.5px solid #1F2733; font-size: 20px; color: #8E9BAE; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="hdr">
+    <h1>ant-scan: Read-Only Scanner with Built-In Redaction</h1>
+    <p>Python 3.11+ stdlib core · No network · Reports codec coverage · Diffs across rescans</p>
+  </div>
+
+  <div class="term">
+    <div class="term-bar">
+      <div class="dots"><span class="d"></span><span class="d"></span><span class="d"></span></div>
+      <span>ant-scan scan  (quit Claude Desktop first)</span>
+      <span>MIT · Read-Only</span>
+    </div>
+<pre><span class="prompt">$</span> git clone https://github.com/curtis-arch/ant-scan &amp;&amp; cd ant-scan
+<span class="prompt">$</span> PYTHONPATH=src python3 -m ant_scan.cli scan
+
+<span class="dim">ant-scan 0.1.0 (schema 1.0) · Completeness: partial · Installed: 20.3155.1</span>
+<span class="sec">COVERAGE</span>   HTTP cache: 5564/5564 parsed (Dec 17–27) | LevelDB: 126 blocks
+           Encodings: zstd=3433, dcz=1079, br=996, identity=53, gzip=3
+
+<span class="sec">1. SIFT</span>    <span class="hi">sent-confirmed</span> — 8 × 2xx 1×1 GIF | 5 builds | 6 sessions | 4 displays
+           Unique: fad=1, fvch=1, cf=1, ui=1, uu=1 | Fields: 66 constant, 12 varying
+
+<span class="sec">2. GLISTENING SUMMIT</span>  shipped (execution: unresolved)
+           ion-dist.asar: ce8f0d266-BzrzpPbR.js (5,332 B, SHA-256 verified)
+
+<span class="sec">3. UMBER FINCH</span>        shipped (execution: unresolved)
+           app.asar packed: resources/umber-finch.bin (255,597 B) | loose: False</pre>
+  </div>
+
+  <div class="ftr">
+    <span>Canary-tested: zero UUIDs, account IDs, cookies, raw URLs, or home paths emitted</span>
+    <span>github.com/curtis-arch/ant-scan</span>
+  </div>
+</div>
+</body>
+</html>
