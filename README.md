@@ -34,7 +34,7 @@ Every run prints a **coverage block** showing which directories, encodings, log 
 - **Glistening Summit (`shipped`, execution `unresolved`):** Inspects `ion-dist.asar` for bundled `assets/v1/ce8f0d266-*.js`, scans decoded HTTP cache bundles for dynamic imports, and reads LevelDB `.ldb`/`.sst` Snappy blocks (read-only, without opening a mutating DB handle) for `cai_glistening_summit.next`/`.last`. Because the collector ships inside `ion-dist.asar` and reports via POST, execution cannot be ruled out from HTTP cache alone.
 - **Umber Finch (`shipped`, execution `unresolved`):** Parses the `app.asar` pickle header for `resources/umber-finch.bin` (which loose `ls` checks miss when packed) and counts top-level `umber-finch*.json` state files and retained log mentions. Because `[umber-finch]` logs only on the error path ("not sent"), zero log hits do not prove non-execution.
 
-See [docs/methodology.md](docs/methodology.md) and [PRIVACY.md](PRIVACY.md) for full format details and redaction rules.
+See [docs/methodology.md](docs/methodology.md), [docs/architecture.md](docs/architecture.md), and [PRIVACY.md](PRIVACY.md) for format details, telemetry gating findings, and redaction rules.
 
 ## Exit Codes
 
