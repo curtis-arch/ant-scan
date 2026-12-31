@@ -18,8 +18,8 @@ Both `disableEssentialTelemetry` and `disableNonessentialTelemetry` are enterpri
 ## 2. Mechanism Overview
 
 ### Sift (`s-cdn.anthropic.com`)
-- First-party-hosted Sift script (`s-122.js`, 58,420 B decoded) sending `GET /images/<redacted>.gif` beacons with 78 query parameters (`v=122`).
-- Confirmed in retained HTTP cache on one Mac across Dec 17–27, 2026 (8 × HTTP 200 1×1 GIFs, 5 Claude Desktop builds, 6 sessions, 66 constant fields, 12 varying fields).
+- First-party CNAME-cloaked Sift Science endpoint (`s-cdn.anthropic.com` → `hexagon-cdn.com`, confirmed via embedded `Sift Science, Inc.` DigiCert TLS certificate chain stored in Chromium Simple Cache Stream 0 on both `/js/s-122.js` and `/images/*.gif` entries).
+- Sends `GET /images/<redacted>.gif` beacons with 78 query parameters (`v=122`), including `t=` (`document.title`) and `u=` (`location.href`). On the inspected Mac (Dec 17–27, 2026: 8 × HTTP 200 1×1 GIFs, 5 Claude Desktop builds, 6 sessions, 66 constant / 12 varying fields), all 8 retained beacons fired on `/new` (`New session - Claude`) with zero `/chat/<uuid>` URLs or private conversation titles; however, other users have documented older beacons firing on `/chat/<uuid>` pages carrying plaintext conversation titles in `t=`.
 
 ### Glistening Summit (`ion-dist.asar`)
 - Bundled directly inside `ion-dist.asar` (`assets/v1/ce8f0d266-BzrzpPbR.js`, 5,332 B, plus helper `ca8c5df53-BoGUvmLt.js`, 2,369 B).

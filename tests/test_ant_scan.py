@@ -37,6 +37,7 @@ def build_simple_cache_entry(
     headers: dict[str, str],
     body: bytes,
     include_key_sha256: bool = True,
+    stream0_trailer: bytes = b"",
 ) -> bytes:
     key_b = key.encode("utf-8")
     hdr = struct.pack("<QIIII", SIMPLE_INITIAL_MAGIC, 9, len(key_b), 0, 0)
@@ -45,11 +46,11 @@ def build_simple_cache_entry(
     s1_crc = zlib.crc32(body) & 0xFFFFFFFF
     eof1 = struct.pack("<QIIII", SIMPLE_FINAL_MAGIC, FLAG_HAS_CRC32, s1_crc, 0, 0)
 
-    # Stream 0 (simulated HttpResponseInfo prefix + null-delimited headers)
+    # Stream 0 (simulated HttpResponseInfo prefix + null-delimited headers + optional TLS cert bytes)
     hdr_parts = [status_line.encode("latin-1")] + [
         f"{k}: {v}".encode("latin-1") for k, v in headers.items()
     ]
-    stream0 = b"\x00\x00\x00\x00" + b"\x00".join(hdr_parts) + b"\x00\x00"
+    stream0 = b"\x00\x00\x00\x00" + b"\x00".join(hdr_parts) + b"\x00\x00" + stream0_trailer
     s0_crc = zlib.crc32(stream0) & 0xFFFFFFFF
     flags0 = FLAG_HAS_CRC32 | (FLAG_HAS_KEY_SHA256 if include_key_sha256 else 0)
     sha_block = hashlib.sha256(key_b).digest() if include_key_sha256 else b""
@@ -147,6 +148,8 @@ class TestAntScan(unittest.TestCase):
         canaries = [
             "11111111-2222-3333-4444-555555555555",
             "99999999-8888-7777-6666-555555555555",
+            "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+            "Canary Private Medical Chat",
             "CANARY_AUDIO_FP_98765",
             "CANARY_WEBGL_HASH_ABCDEF1234567890",
             "CANARY_SESSION_TOKEN_XYZ1",
@@ -181,11 +184,12 @@ class TestAntScan(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            # Valid beacon #1 (HTTP/1.1 200)
+            # Valid beacon #1 (HTTP/1.1 200, generic /new page + simulated Stream 0 TLS cert chain)
             q1 = (
                 "v=122&S=CANARY_SESSION_TOKEN_XYZ1&ui=11111111-2222-3333-4444-555555555555"
                 "&uu=99999999-8888-7777-6666-555555555555&fad=CANARY_AUDIO_FP_98765"
                 "&fvch=CANARY_WEBGL_HASH_ABCDEF1234567890&sw=2560&sh=1440&fhc=16&fdm=32&to=360"
+                "&u=https%3A%2F%2Fclaude.ai%2Fnew&t=New%20session%20-%20Claude"
                 "&ua=Claude/19.39161.1&r=1"
             )
             (cache_real / "0000000000000001_0").write_bytes(
@@ -194,14 +198,17 @@ class TestAntScan(unittest.TestCase):
                     "HTTP/1.1 200",
                     {"Date": "Thu, 17 Dec 2026 22:04:26 GMT", "Content-Type": "image/gif"},
                     GIF_1X1,
+                    stream0_trailer=b"CERT:Sift Science, Inc.|SAN:b-0.hexagon-cdn.com",
                 )
             )
 
-            # Valid beacon #2 (HTTP/2 200, different session & build, same fad/fvch)
+            # Valid beacon #2 (HTTP/2 200, private /chat/<uuid> + sensitive title; TLS strings only in body must NOT count)
             q2 = (
                 "v=122&S=CANARY_SESSION_TOKEN_XYZ2&ui=11111111-2222-3333-4444-555555555555"
                 "&uu=99999999-8888-7777-6666-555555555555&fad=CANARY_AUDIO_FP_98765"
                 "&fvch=CANARY_WEBGL_HASH_ABCDEF1234567890&sw=1728&sh=1117&fhc=16&fdm=32&to=360"
+                "&u=https%3A%2F%2Fclaude.ai%2Fchat%2Faaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+                "&t=Canary%20Private%20Medical%20Chat%20-%20Claude"
                 "&ua=Claude/20.3155.1&r=2"
             )
             (cache_real / "0000000000000002_0").write_bytes(
@@ -209,7 +216,7 @@ class TestAntScan(unittest.TestCase):
                     f"1/0/https://s-cdn.anthropic.com/images/canarygifname.gif?{q2}",
                     "HTTP/2 200",
                     {"Date": "Sun, 27 Dec 2026 16:33:46 GMT", "Content-Type": "image/gif"},
-                    GIF_1X1,
+                    GIF_1X1 + b"Sift Science hexagon-cdn",
                 )
             )
 
@@ -239,6 +246,12 @@ class TestAntScan(unittest.TestCase):
             self.assertEqual(res_obj["findings"]["sift"]["unique_counts"]["sessions_S"], 2)
             self.assertEqual(res_obj["findings"]["sift"]["unique_counts"]["audio_measurement_fad"], 1)
             self.assertEqual(res_obj["findings"]["sift"]["unique_counts"]["webgl_hash_fvch"], 1)
+            tp = res_obj["findings"]["sift"]["tls_and_page_context"]
+            self.assertEqual(tp["beacons_with_sift_science_tls_cert"], 1)
+            self.assertEqual(tp["beacons_with_hexagon_cdn_tls_cert"], 1)
+            self.assertEqual(tp["beacons_with_chat_url_path"], 1)
+            self.assertEqual(tp["beacons_with_non_generic_title"], 1)
+            self.assertEqual(tp["observed_url_path_categories"], {"chat": 1, "new": 1})
             self.assertEqual(len(res_obj["environment"]["duplicate_cache_aliases_skipped"]), 1)
             self.assertTrue(res_obj["findings"]["umber_finch"]["asar_packed_binary_present"])
             self.assertEqual(

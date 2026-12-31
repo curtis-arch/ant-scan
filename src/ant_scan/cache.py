@@ -56,6 +56,8 @@ class SimpleCacheEntry:
     headers: dict[str, str]
     stream1_body: bytes
     has_external_stream2: bool
+    tls_has_sift_science: bool = False
+    tls_has_hexagon_cdn: bool = False
     parse_error: str | None = None
 
 
@@ -123,25 +125,25 @@ def parse_simple_cache_file(path: Path) -> SimpleCacheEntry:
     try:
         st = path.lstat()
         if not path.is_file() or path.is_symlink():
-            return SimpleCacheEntry("", None, False, None, None, {}, b"", False, "NotRegularFile")
+            return SimpleCacheEntry("", None, False, None, None, {}, b"", False, parse_error="NotRegularFile")
         mtime_utc = datetime.fromtimestamp(st.st_mtime, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         if st.st_size > MAX_ENTRY_FILE_BYTES:
-            return SimpleCacheEntry(mtime_utc, None, False, None, None, {}, b"", False, "FileTooLarge")
+            return SimpleCacheEntry(mtime_utc, None, False, None, None, {}, b"", False, parse_error="FileTooLarge")
         if st.st_size < SIMPLE_HEADER_SIZE + SIMPLE_EOF_SIZE:
-            return SimpleCacheEntry(mtime_utc, None, False, None, None, {}, b"", False, "TruncatedFile")
+            return SimpleCacheEntry(mtime_utc, None, False, None, None, {}, b"", False, parse_error="TruncatedFile")
 
         raw = path.read_bytes()
     except OSError as exc:
-        return SimpleCacheEntry("", None, False, None, None, {}, b"", False, type(exc).__name__)
+        return SimpleCacheEntry("", None, False, None, None, {}, b"", False, parse_error=type(exc).__name__)
 
     magic, version, key_len, _key_hash, _pad = struct.unpack_from("<QIIII", raw, 0)
     if magic != SIMPLE_INITIAL_MAGIC:
-        return SimpleCacheEntry(mtime_utc, None, False, None, None, {}, b"", False, "InvalidMagic")
+        return SimpleCacheEntry(mtime_utc, None, False, None, None, {}, b"", False, parse_error="InvalidMagic")
     if version < 5 or version > 20:
-        return SimpleCacheEntry(mtime_utc, None, False, None, None, {}, b"", False, "UnsupportedVersion")
+        return SimpleCacheEntry(mtime_utc, None, False, None, None, {}, b"", False, parse_error="UnsupportedVersion")
     key_end = SIMPLE_HEADER_SIZE + key_len
     if key_len == 0 or key_end + SIMPLE_EOF_SIZE > len(raw):
-        return SimpleCacheEntry(mtime_utc, None, False, None, None, {}, b"", False, "InvalidKeyLength")
+        return SimpleCacheEntry(mtime_utc, None, False, None, None, {}, b"", False, parse_error="InvalidKeyLength")
 
     key_str = raw[SIMPLE_HEADER_SIZE:key_end].decode("utf-8", "replace")
     url = extract_url_from_cache_key(key_str)
@@ -150,19 +152,23 @@ def parse_simple_cache_file(path: Path) -> SimpleCacheEntry:
     eof0_pos = len(raw) - SIMPLE_EOF_SIZE
     eof0_magic, eof0_flags, eof0_crc, stream0_size, _ = struct.unpack_from("<QIIII", raw, eof0_pos)
     if eof0_magic != SIMPLE_FINAL_MAGIC:
-        return SimpleCacheEntry(mtime_utc, url, False, None, None, {}, b"", False, "InvalidFinalEOF")
+        return SimpleCacheEntry(mtime_utc, url, False, None, None, {}, b"", False, parse_error="InvalidFinalEOF")
 
     has_sha256 = bool(eof0_flags & FLAG_HAS_KEY_SHA256)
     stream0_end = eof0_pos - (KEY_SHA256_SIZE if has_sha256 else 0)
     stream0_start = stream0_end - stream0_size
     if stream0_start < key_end or stream0_start > stream0_end:
-        return SimpleCacheEntry(mtime_utc, url, has_sha256, None, None, {}, b"", False, "InvalidStream0Bounds")
+        return SimpleCacheEntry(mtime_utc, url, has_sha256, None, None, {}, b"", False, parse_error="InvalidStream0Bounds")
 
     stream0 = raw[stream0_start:stream0_end]
     if (eof0_flags & FLAG_HAS_CRC32) and (zlib.crc32(stream0) & 0xFFFFFFFF) != eof0_crc:
-        return SimpleCacheEntry(mtime_utc, url, has_sha256, None, None, {}, b"", False, "Stream0CrcMismatch")
+        return SimpleCacheEntry(mtime_utc, url, has_sha256, None, None, {}, b"", False, parse_error="Stream0CrcMismatch")
 
     proto, status_code, headers = _parse_stream0_http_headers(stream0)
+    # Chromium HttpResponseInfo (stream0) embeds the serialized DER TLS certificate chain.
+    # Checking stream0 only prevents false positives from response body text in stream1.
+    tls_has_sift_science = b"Sift Science" in stream0
+    tls_has_hexagon_cdn = (b"hexagon-cdn" in stream0) or (b"hexagon-analytics" in stream0)
 
     # Stream 1 sits between key_end and stream0_start, ending with its own 24-byte EOF record.
     # Per Chromium simple_entry_format.h, Stream 1's EOF sets stream_size=0; its bytes span [key_end : eof1_pos].
@@ -190,6 +196,8 @@ def parse_simple_cache_file(path: Path) -> SimpleCacheEntry:
         headers=headers,
         stream1_body=stream1,
         has_external_stream2=has_ext,
+        tls_has_sift_science=tls_has_sift_science,
+        tls_has_hexagon_cdn=tls_has_hexagon_cdn,
     )
 
 

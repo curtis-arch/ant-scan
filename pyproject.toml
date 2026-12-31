@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ant-scan"
-version = "0.1.0"
+version = "0.2.0"
 description = "Read-only macOS scanner for Claude Desktop local telemetry and fingerprinting artifacts"
 readme = "README.md"
 license = {text = "MIT"}

@@ -30,6 +30,37 @@ _LOG_TS_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2})")
 _MAX_LOG_BYTES = 32 * 1024 * 1024
 
 
+_GENERIC_TITLES = frozenset({
+    "",
+    "Claude",
+    "Claude Desktop",
+    "New session - Claude",
+    "New chat - Claude",
+})
+
+
+def _classify_page_url_path(u_val: str | None) -> tuple[str, bool]:
+    """Return (allowlisted_category, contains_chat_path) without ever emitting raw URLs/UUIDs."""
+    if not u_val:
+        return "missing", False
+    path = (urlparse(u_val).path or "").rstrip("/")
+    if "/chat/" in (urlparse(u_val).path or ""):
+        return "chat", True
+    if path == "":
+        return "root", False
+    if path == "/new":
+        return "new", False
+    if path == "/recents":
+        return "recents", False
+    if path.startswith("/project"):
+        return "projects", False
+    if path.startswith("/settings"):
+        return "settings", False
+    if path.startswith("/login") or path.startswith("/oauth"):
+        return "auth", False
+    return "other", False
+
+
 def _read_installed_version(app_bundle: Path | None) -> str | None:
     if app_bundle is None:
         return None
@@ -379,10 +410,12 @@ def run_scan(
                             "distinct_param_count": len(key_counts),
                             "duplicate_param_keys": dup_keys,
                             "blank_param_keys": blank_keys,
+                            "tls_sift_science_cert": entry.tls_has_sift_science,
+                            "tls_hexagon_cdn_cert": entry.tls_has_hexagon_cdn,
                             # Raw map stays in memory only — stripped before returning!
                             "_params": q_map,
                         })
-                elif pu.path.startswith("/js/") and pu.path.endswith(".js"):
+                elif (pu.path.startswith("/js/") or pu.path == "/s.js") and pu.path.endswith(".js"):
                     dec = decode_body(entry.stream1_body, enc)
                     dec_counts[dec.status] += 1
                     body_bytes = dec.data or b""
@@ -393,6 +426,8 @@ def run_scan(
                         "encoding": enc,
                         "decode_status": dec.status,
                         "decoded_bytes": len(body_bytes) if dec.data is not None else None,
+                        "tls_sift_science_cert": entry.tls_has_sift_science,
+                        "tls_hexagon_cdn_cert": entry.tls_has_hexagon_cdn,
                         "has_sift_marker": (b"Sift" in body_bytes or b"_setAccount" in body_bytes),
                         "has_offline_audio_ctx": b"OfflineAudioContext" in body_bytes,
                         "has_webgl": b"webgl" in body_bytes.lower(),
@@ -453,6 +488,11 @@ def run_scan(
     redacted_beacons: list[dict[str, Any]] = []
     build_counts: Counter[str] = Counter()
     resolutions: set[str] = set()
+    url_path_categories: Counter[str] = Counter()
+    beacons_with_chat_url = 0
+    beacons_with_non_generic_title = 0
+    beacons_with_sift_cert = 0
+    beacons_with_hexagon_cert = 0
     by_session: dict[str, dict[str, Any]] = {}
 
     for b in raw_beacons:
@@ -470,6 +510,20 @@ def run_scan(
             resolutions.add(res_str)
         build_counts[b["claude_build"]] += 1
 
+        u_cat, has_chat_path = _classify_page_url_path(pm.get("u"))
+        url_path_categories[u_cat] += 1
+        if has_chat_path:
+            beacons_with_chat_url += 1
+
+        t_val = pm.get("t")
+        t_is_generic = (t_val is None) or (t_val.strip() in _GENERIC_TITLES)
+        if not t_is_generic:
+            beacons_with_non_generic_title += 1
+        if b["tls_sift_science_cert"]:
+            beacons_with_sift_cert += 1
+        if b["tls_hexagon_cdn_cert"]:
+            beacons_with_hexagon_cert += 1
+
         entry_out = {
             "timestamp_utc": b["timestamp_utc"],
             "http_protocol": b["http_protocol"],
@@ -481,6 +535,14 @@ def run_scan(
             "distinct_param_count": b["distinct_param_count"],
             "duplicate_param_keys": b["duplicate_param_keys"],
             "blank_param_keys": b["blank_param_keys"],
+            "tls_sift_science_cert": b["tls_sift_science_cert"],
+            "tls_hexagon_cdn_cert": b["tls_hexagon_cdn_cert"],
+            "page_context": {
+                "url_path_category": u_cat,
+                "url_has_chat_path": has_chat_path,
+                "title_is_generic": t_is_generic,
+                "title_length": len(t_val) if t_val else 0,
+            },
             "session_label": s_tag,
             "screen": res_str,
             "cpu_cores_fhc": pm.get("fhc"),
@@ -623,6 +685,16 @@ def run_scan(
                     "varying_field_count": len(varying_fields),
                     "constant_fields": constant_fields,
                     "varying_fields": varying_fields,
+                },
+                "tls_and_page_context": {
+                    "beacons_with_sift_science_tls_cert": beacons_with_sift_cert,
+                    "beacons_with_hexagon_cdn_tls_cert": beacons_with_hexagon_cert,
+                    "scripts_with_sift_science_tls_cert": sum(
+                        1 for s in sift_scripts if s.get("tls_sift_science_cert")
+                    ),
+                    "beacons_with_chat_url_path": beacons_with_chat_url,
+                    "beacons_with_non_generic_title": beacons_with_non_generic_title,
+                    "observed_url_path_categories": dict(sorted(url_path_categories.items())),
                 },
                 "by_session": session_summary,
                 "beacons": redacted_beacons,

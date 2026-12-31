@@ -193,6 +193,12 @@
           "duplicate_param_keys": [],
           "http_protocol": "1.1",
           "memory_gb_fdm": "32",
+          "page_context": {
+            "title_is_generic": true,
+            "title_length": 20,
+            "url_has_chat_path": false,
+            "url_path_category": "new"
+          },
           "param_count": 78,
           "redacted_fields": {
             "cf": {
@@ -221,6 +227,8 @@
           "sift_version_v": "122",
           "status_code": 200,
           "timestamp_utc": "2026-12-17T22:04:26Z",
+          "tls_hexagon_cdn_cert": true,
+          "tls_sift_science_cert": true,
           "tz_offset_to": "360",
           "valid_gif_1x1": true
         },
@@ -233,6 +241,12 @@
           "duplicate_param_keys": [],
           "http_protocol": "1.1",
           "memory_gb_fdm": "32",
+          "page_context": {
+            "title_is_generic": true,
+            "title_length": 20,
+            "url_has_chat_path": false,
+            "url_path_category": "new"
+          },
           "param_count": 78,
           "redacted_fields": {
             "cf": {
@@ -261,6 +275,8 @@
           "sift_version_v": "122",
           "status_code": 200,
           "timestamp_utc": "2026-12-18T20:15:12Z",
+          "tls_hexagon_cdn_cert": true,
+          "tls_sift_science_cert": true,
           "tz_offset_to": "360",
           "valid_gif_1x1": true
         },
@@ -273,6 +289,12 @@
           "duplicate_param_keys": [],
           "http_protocol": "1.1",
           "memory_gb_fdm": "32",
+          "page_context": {
+            "title_is_generic": true,
+            "title_length": 20,
+            "url_has_chat_path": false,
+            "url_path_category": "new"
+          },
           "param_count": 78,
           "redacted_fields": {
             "cf": {
@@ -301,6 +323,8 @@
           "sift_version_v": "122",
           "status_code": 200,
           "timestamp_utc": "2026-12-19T03:54:06Z",
+          "tls_hexagon_cdn_cert": true,
+          "tls_sift_science_cert": true,
           "tz_offset_to": "360",
           "valid_gif_1x1": true
         },
@@ -313,6 +337,12 @@
           "duplicate_param_keys": [],
           "http_protocol": "1.1",
           "memory_gb_fdm": "32",
+          "page_context": {
+            "title_is_generic": true,
+            "title_length": 20,
+            "url_has_chat_path": false,
+            "url_path_category": "new"
+          },
           "param_count": 78,
           "redacted_fields": {
             "cf": {
@@ -341,6 +371,8 @@
           "sift_version_v": "122",
           "status_code": 200,
           "timestamp_utc": "2026-12-21T21:17:19Z",
+          "tls_hexagon_cdn_cert": true,
+          "tls_sift_science_cert": true,
           "tz_offset_to": "360",
           "valid_gif_1x1": true
         },
@@ -353,6 +385,12 @@
           "duplicate_param_keys": [],
           "http_protocol": "1.1",
           "memory_gb_fdm": "32",
+          "page_context": {
+            "title_is_generic": true,
+            "title_length": 20,
+            "url_has_chat_path": false,
+            "url_path_category": "new"
+          },
           "param_count": 78,
           "redacted_fields": {
             "cf": {
@@ -381,6 +419,8 @@
           "sift_version_v": "122",
           "status_code": 200,
           "timestamp_utc": "2026-12-22T23:28:09Z",
+          "tls_hexagon_cdn_cert": true,
+          "tls_sift_science_cert": true,
           "tz_offset_to": "360",
           "valid_gif_1x1": true
         },
@@ -393,6 +433,12 @@
           "duplicate_param_keys": [],
           "http_protocol": "1.1",
           "memory_gb_fdm": "32",
+          "page_context": {
+            "title_is_generic": true,
+            "title_length": 20,
+            "url_has_chat_path": false,
+            "url_path_category": "new"
+          },
           "param_count": 78,
           "redacted_fields": {
             "cf": {
@@ -421,6 +467,8 @@
           "sift_version_v": "122",
           "status_code": 200,
           "timestamp_utc": "2026-12-24T22:54:58Z",
+          "tls_hexagon_cdn_cert": true,
+          "tls_sift_science_cert": true,
           "tz_offset_to": "360",
           "valid_gif_1x1": true
         },
@@ -433,6 +481,12 @@
           "duplicate_param_keys": [],
           "http_protocol": "1.1",
           "memory_gb_fdm": "32",
+          "page_context": {
+            "title_is_generic": true,
+            "title_length": 20,
+            "url_has_chat_path": false,
+            "url_path_category": "new"
+          },
           "param_count": 78,
           "redacted_fields": {
             "cf": {
@@ -461,6 +515,8 @@
           "sift_version_v": "122",
           "status_code": 200,
           "timestamp_utc": "2026-12-27T12:59:38Z",
+          "tls_hexagon_cdn_cert": true,
+          "tls_sift_science_cert": true,
           "tz_offset_to": "360",
           "valid_gif_1x1": true
         },
@@ -473,6 +529,12 @@
           "duplicate_param_keys": [],
           "http_protocol": "1.1",
           "memory_gb_fdm": "32",
+          "page_context": {
+            "title_is_generic": true,
+            "title_length": 20,
+            "url_has_chat_path": false,
+            "url_path_category": "new"
+          },
           "param_count": 78,
           "redacted_fields": {
             "cf": {
@@ -501,6 +563,8 @@
           "sift_version_v": "122",
           "status_code": 200,
           "timestamp_utc": "2026-12-27T16:33:46Z",
+          "tls_hexagon_cdn_cert": true,
+          "tls_sift_science_cert": true,
           "tz_offset_to": "360",
           "valid_gif_1x1": true
         }
@@ -566,7 +630,9 @@
           "has_webgl": true,
           "mtime_utc": "2026-12-27T16:33:46Z",
           "path": "/js/s-122.js",
-          "status_code": 200
+          "status_code": 200,
+          "tls_hexagon_cdn_cert": true,
+          "tls_sift_science_cert": true
         }
       ],
       "confirmed_beacon_count": 8,
@@ -666,6 +732,16 @@
           "ua": 5
         }
       },
+      "tls_and_page_context": {
+        "beacons_with_chat_url_path": 0,
+        "beacons_with_hexagon_cdn_tls_cert": 8,
+        "beacons_with_non_generic_title": 0,
+        "beacons_with_sift_science_tls_cert": 8,
+        "observed_url_path_categories": {
+          "new": 8
+        },
+        "scripts_with_sift_science_tls_cert": 1
+      },
       "unique_counts": {
         "audio_measurement_fad": 1,
         "canvas_cf": 1,
@@ -705,9 +781,9 @@
       "zstd": true
     },
     "completeness": "partial",
-    "generated_at_utc": "2026-12-30T12:44:59Z",
+    "generated_at_utc": "2026-12-31T06:27:38Z",
     "name": "ant-scan",
-    "schema_version": "1.0",
-    "version": "0.1.0"
+    "schema_version": "1.1",
+    "version": "0.2.0"
   }
 }

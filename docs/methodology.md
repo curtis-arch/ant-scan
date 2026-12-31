@@ -18,6 +18,8 @@ Parsed backwards from the 24-byte `SimpleFileEOF` trailer (`0xf4fa6f45970d41d8`)
 - Checks `FLAG_HAS_KEY_SHA256` (`flags & 2`) and accounts for the 32-byte key digest immediately preceding the final EOF record.
 - Verifies CRC32 when `FLAG_HAS_CRC32` is set.
 - Parses Stream 0 HTTP status line and headers independently of wire protocol (`HTTP/1.0`, `HTTP/1.1`, `HTTP/2`, `HTTP/3`).
+- Inspects Stream 0's serialized `HttpResponseInfo` TLS certificate chain (never Stream 1 body) for `Sift Science` / `hexagon-cdn` markers confirming first-party CNAME cloaking (`s-cdn.anthropic.com` → Sift Science).
+- Classifies each beacon's `u=` URL path into allowlisted categories (`new`, `chat`, `root`, `recents`, `projects`, `settings`, `auth`, `other`) and checks whether `t=` is a generic title (`New session - Claude`, `Claude`, etc.) vs. a non-generic conversation title—emitting counts and booleans only, never raw titles or `/chat/<uuid>` values.
 - Validates Stream 1 bounds and 1×1 `GIF89a`/`GIF87a` header dimensions.
 - Deduplicates `Cache` and `Cache.noindex` by `(st_dev, st_ino)` and separates `Shared Dictionary/cache` from HTTP response caches.
 

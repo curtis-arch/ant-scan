@@ -65,6 +65,17 @@ def format_human_report(report: dict[str, Any]) -> str:
         f"cf(canvas)={u['canvas_cf']}, ui={u['user_id_ui']}, uu={u['cookie_uuid_uu']}"
     )
     if sift["confirmed_beacon_count"] > 0:
+        tp = sift.get("tls_and_page_context", {})
+        n_b = sift["confirmed_beacon_count"]
+        cats = ", ".join(f"{k}={v}" for k, v in tp.get("observed_url_path_categories", {}).items()) or "none"
+        lines.append(
+            f"  TLS cert chain (Stream 0): Sift Science={tp.get('beacons_with_sift_science_tls_cert', 0)}/{n_b}, "
+            f"hexagon-cdn={tp.get('beacons_with_hexagon_cdn_tls_cert', 0)}/{n_b}"
+        )
+        lines.append(
+            f"  Page context (u/t): /chat/ URLs={tp.get('beacons_with_chat_url_path', 0)}/{n_b}, "
+            f"non-generic titles={tp.get('beacons_with_non_generic_title', 0)}/{n_b} (paths: {cats})"
+        )
         lines.append(
             f"  Field stability across beacons: {p['constant_field_count']} constant, {p['varying_field_count']} varying"
         )
@@ -146,6 +157,14 @@ def diff_snapshots(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
             "verdict_change": {"old": old_sift.get("verdict"), "new": new_sift.get("verdict")},
             "beacon_count_delta": (
                 new_sift.get("confirmed_beacon_count", 0) - old_sift.get("confirmed_beacon_count", 0)
+            ),
+            "chat_url_beacon_delta": (
+                new_sift.get("tls_and_page_context", {}).get("beacons_with_chat_url_path", 0)
+                - old_sift.get("tls_and_page_context", {}).get("beacons_with_chat_url_path", 0)
+            ),
+            "non_generic_title_beacon_delta": (
+                new_sift.get("tls_and_page_context", {}).get("beacons_with_non_generic_title", 0)
+                - old_sift.get("tls_and_page_context", {}).get("beacons_with_non_generic_title", 0)
             ),
             "newly_retained_timestamps_utc": sorted(t for t in (new_ts - old_ts) if t),
             "evicted_or_absent_timestamps_utc": sorted(t for t in (old_ts - new_ts) if t),
